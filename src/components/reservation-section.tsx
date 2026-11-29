@@ -6,6 +6,7 @@ import { restaurantInfo } from "@/data/info";
 
 export default function ReservationSection() {
   const [formData, setFormData] = useState({
+    branch: "Cabang Banyumanik",
     name: "", phone: "", date: "", time: "", guests: "2 Orang", notes: "",
   });
   const [error, setError] = useState("");
@@ -14,12 +15,12 @@ export default function ReservationSection() {
     e.preventDefault();
     setError("");
 
-    if (!formData.name || !formData.phone || !formData.date || !formData.time || !formData.guests) {
+    if (!formData.branch || !formData.name || !formData.phone || !formData.date || !formData.time || !formData.guests) {
       setError("Mohon lengkapi semua field yang wajib (*).");
       return;
     }
 
-    const text = `Halo Warung Iga Mas Yono, saya ingin melakukan reservasi sesuai data di atas.\n\nNama: ${formData.name}\nNomor HP: ${formData.phone}\nTanggal Reservasi: ${formData.date}\nJam Reservasi: ${formData.time}\nJumlah Tamu: ${formData.guests}\nCatatan: ${formData.notes || "-"}`;
+    const text = `Halo Warung Iga Mas Yono, saya ingin melakukan reservasi.\n\nCabang: ${formData.branch}\nNama: ${formData.name}\nNomor HP: ${formData.phone}\nTanggal Reservasi: ${formData.date}\nJam Reservasi: ${formData.time}\nJumlah Tamu: ${formData.guests}\nCatatan: ${formData.notes || "-"}`;
 
     const url = `https://wa.me/${restaurantInfo.whatsappNumber}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank');
@@ -37,6 +38,50 @@ export default function ReservationSection() {
 
           <form className="space-y-6" onSubmit={handleSubmit}>
             {error && <p className="text-red-500 font-body text-sm bg-red-50 p-3 rounded">{error}</p>}
+            
+            {/* Pilihan Cabang */}
+            <div className="space-y-2">
+              <label className="font-body text-[13px] tracking-[0.1em] font-semibold text-iga-on-tertiary/70 uppercase">
+                Pilih Cabang *
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, branch: "Cabang Banyumanik" })}
+                  className={`p-3.5 rounded-lg border text-left transition-all cursor-pointer ${
+                    formData.branch === "Cabang Banyumanik"
+                      ? "border-brand-red bg-brand-red/5 text-brand-red shadow-sm ring-1 ring-brand-red/30"
+                      : "border-iga-outline-variant/40 hover:border-iga-outline-variant text-iga-on-tertiary/80 hover:bg-black/[0.02]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-body text-[15px] font-semibold">Cabang Banyumanik</span>
+                    {formData.branch === "Cabang Banyumanik" && (
+                      <span className="w-2.5 h-2.5 rounded-full bg-brand-red shrink-0" />
+                    )}
+                  </div>
+                  <div className="font-body text-xs text-iga-on-tertiary/60 mt-0.5">Jl. Setia Budi, Semarang</div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setFormData({ ...formData, branch: "Cabang Pamularsih" })}
+                  className={`p-3.5 rounded-lg border text-left transition-all cursor-pointer ${
+                    formData.branch === "Cabang Pamularsih"
+                      ? "border-brand-red bg-brand-red/5 text-brand-red shadow-sm ring-1 ring-brand-red/30"
+                      : "border-iga-outline-variant/40 hover:border-iga-outline-variant text-iga-on-tertiary/80 hover:bg-black/[0.02]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-body text-[15px] font-semibold">Cabang Pamularsih</span>
+                    {formData.branch === "Cabang Pamularsih" && (
+                      <span className="w-2.5 h-2.5 rounded-full bg-brand-red shrink-0" />
+                    )}
+                  </div>
+                  <div className="font-body text-xs text-iga-on-tertiary/60 mt-0.5">Jl. Pamularsih Raya, Semarang</div>
+                </button>
+              </div>
+            </div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-1">

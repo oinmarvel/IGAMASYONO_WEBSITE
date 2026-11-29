@@ -1,7 +1,9 @@
+import { restaurantInfo } from "@/data/info";
+
 export default function WhatsAppFab() {
   return (
     <a
-      href="https://wa.me/62215550123"
+      href={`https://wa.me/${restaurantInfo.whatsappNumber}?text=${encodeURIComponent("Halo Warung Iga Mas Yono, saya ingin bertanya.")}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat via WhatsApp"
